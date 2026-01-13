@@ -1,0 +1,40 @@
+<div class="app-container">
+  <header class="app-header">
+    <div class="header-content">
+      <h1>{{ title() }}</h1>
+      <p>Ứng dụng quản lý danh sách anh hùng với Angular 17+ và Signals</p>
+    </div>
+    <div class="header-decoration">
+      <div class="hero-icons">
+        <span>🦸‍♂️</span>
+        <span>🦸‍♀️</span>
+        <span>🚀</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="search-section">
+      <app-hero-search></app-hero-search>
+    </div>
+
+    <div class="content-grid">
+      <div class="form-section">
+        <app-hero-form 
+          [selectedHero]="selectedHero()"
+          (formSubmitted)="onFormSubmitted()">
+        </app-hero-form>
+      </div>
+
+      <div class="list-section">
+        <app-hero-list 
+          (heroSelected)="onHeroSelected($event)">
+        </app-hero-list>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>© 2024 Hero Manager - Được xây dựng với ❤️ và Angular</p>
+  </footer>
+</div>
